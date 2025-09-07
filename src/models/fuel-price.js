@@ -7,30 +7,30 @@ const FuelPriceSchema = mongoose.Schema(
       enum: ["Petrol", "Diesel", "Premium"],
       required: true,
     },
-    price: { 
-      type: Number, 
-      required: true, 
-      min: 0 
+    price: {
+      type: Number,
+      required: true,
+      min: 0,
     },
-    effectiveDate: { 
-      type: Date, 
-      required: true, 
-      default: Date.now 
+    effectiveDate: {
+      type: Date,
+      required: true,
+      default: Date.now,
     },
-    isActive: { 
-      type: Boolean, 
-      default: true 
+    isActive: {
+      type: Boolean,
+      default: true,
     },
-    updatedBy: { 
-      type: String, 
-      required: true 
+    updatedBy: {
+      type: String,
+      required: true,
     },
-    updatedById: { 
-      type: mongoose.Schema.Types.ObjectId, 
-      ref: "User" 
+    updatedById: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
     },
-    notes: { 
-      type: String 
+    notes: {
+      type: String,
     },
   },
   { timestamps: true }
