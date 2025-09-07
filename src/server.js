@@ -10,6 +10,7 @@ import fuelSalesRoutes from "./routes/fuel-sales.js";
 import inventoryRoutes from "./routes/inventory.js";
 import reportsRoutes from "./routes/reports.js";
 import fuelPricesRoutes from "./routes/fuel-prices.js";
+import usersRoutes from "./routes/users.js";
 import { notFound, errorHandler } from "./middleware/error.js";
 dotenv.config();
 
@@ -55,6 +56,7 @@ app.use("/api/fuel-sales", fuelSalesRoutes);
 app.use("/api/inventory", inventoryRoutes);
 app.use("/api/reports", reportsRoutes);
 app.use("/api/fuel-prices", fuelPricesRoutes);
+app.use("/api/users", usersRoutes);
 
 // 404 and error handlers
 app.use(notFound);
