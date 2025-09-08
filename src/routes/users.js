@@ -5,15 +5,15 @@ import {
   updateUserStatus,
   deleteUser,
 } from "../controllers/users.js";
-import { authenticate as protect, authorize } from "../middleware/auth.js";
+// import { authenticate as protect, authorize } from "../middleware/auth.js";
 
 const router = express.Router();
 
-router.use(protect);
+// router.use(protect);
 
-router.get("/", authorize("admin", "manager"), getAllUsers);
-router.get("/:id", authorize("admin", "manager"), getUserById);
-router.patch("/:id/status", authorize("admin"), updateUserStatus);
-router.delete("/:id", authorize("admin"), deleteUser);
+router.get("/", getAllUsers);
+router.get("/:id", getUserById);
+router.patch("/:id/status", updateUserStatus);
+router.delete("/:id", deleteUser);
 
 export default router;
