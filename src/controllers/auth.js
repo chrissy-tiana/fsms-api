@@ -1,4 +1,4 @@
-import { User } from "../models/user.js";
+import User from "../models/user.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
@@ -33,7 +33,19 @@ const Login = async (req, res) => {
     maxAge: 60 * 60 * 1000, // 1 hour
   });
 
-  res.json({ status: "success", message: "Login successful", token });
+  res.json({
+    success: true,
+    message: "Login successful",
+    token,
+    user: {
+      _id: user._id,
+      fullName: user.fullName,
+      email: user.email,
+      role: user.role,
+      department: user.department,
+      phone: user.phone,
+    },
+  });
 };
 
 const Register = async (req, res) => {
@@ -87,9 +99,17 @@ const Register = async (req, res) => {
   });
 
   res.json({
-    status: "success",
+    success: true,
     message: "User registered successfully",
     token,
+    user: {
+      _id: newUser._id,
+      fullName: newUser.fullName,
+      email: newUser.email,
+      role: newUser.role,
+      department: newUser.department,
+      phone: newUser.phone,
+    },
   });
 };
 
@@ -100,7 +120,7 @@ const Logout = async (req, res) => {
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
   });
-  res.json({ status: "success", message: "Logout successful" });
+  res.json({ success: true, message: "Logout successful" });
 };
 
 const GetProfile = async (req, res) => {
@@ -161,7 +181,10 @@ const ChangePassword = async (req, res) => {
     }
 
     const user = await User.findById(userId);
-    const isCurrentPasswordValid = await bcrypt.compare(currentPassword, user.password);
+    const isCurrentPasswordValid = await bcrypt.compare(
+      currentPassword,
+      user.password
+    );
 
     if (!isCurrentPasswordValid) {
       return res.status(400).json({

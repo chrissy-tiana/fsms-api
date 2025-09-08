@@ -5,7 +5,7 @@ import {
   updateUserStatus,
   deleteUser,
 } from "../controllers/users.js";
-import { protect, authorize } from "../middleware/auth.js";
+import { authenticate as protect, authorize } from "../middleware/auth.js";
 
 const router = express.Router();
 
